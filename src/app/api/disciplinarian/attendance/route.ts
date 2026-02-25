@@ -110,6 +110,20 @@ export async function POST(req: NextRequest) {
             await db.collection('attendance').bulkWrite(operations);
         }
 
+        // Create notifications for singers about their attendance status
+        const eventTitle = event.title || `${eventType} - ${event.date}`;
+        for (const { userId, status } of attendanceData) {
+            const notification = {
+                userId: new ObjectId(userId),
+                title: 'Attendance Recorded',
+                message: `Your attendance for "${eventTitle}" has been marked as ${status}`,
+                type: 'ATTENDANCE',
+                isRead: false,
+                createdAt: new Date(),
+            };
+            await db.collection('notifications').insertOne(notification);
+        }
+
         // Check for punishments and warnings
         for (const { userId, status } of attendanceData) {
             if (status === 'ABSENT') {

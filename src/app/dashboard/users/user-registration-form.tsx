@@ -119,7 +119,7 @@ export function UserRegistrationForm({ onUserCreated, apiPath }: UserRegistratio
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
          <div className="flex items-center gap-4">
           <Image
-            src={imagePreview || `https://picsum.photos/seed/new-user/100/100`}
+            src={imagePreview || '/placeholder-avatar.svg'}
             width={80}
             height={80}
             alt="Profile preview"

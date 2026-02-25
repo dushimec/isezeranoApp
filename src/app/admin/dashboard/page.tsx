@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -12,6 +11,8 @@ import AttendanceView from './attendance-view';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { User } from '@/lib/types';
 import { useAuth } from '@/hooks/useAuth';
+import { t } from '@/utils/i18n';
+import { Plus, Users, Calendar, Megaphone, ClipboardCheck } from 'lucide-react';
 
 export default function AdminDashboardPage() {
   const [isCreateUserDialogOpen, setIsCreateUserDialogOpen] = React.useState(false);
@@ -48,51 +49,106 @@ export default function AdminDashboardPage() {
   };
 
   if (loading) {
-    return <div>Loading...</div>
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
+        <div className="animate-pulse space-y-4">
+          <div className="h-8 w-48 bg-muted rounded" />
+          <div className="h-4 w-72 bg-muted rounded" />
+        </div>
+      </div>
+    );
   }
 
   if (!user) {
-    return <div>Please log in to view this page.</div>
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
+        <div className="text-center space-y-2">
+          <p className="text-muted-foreground">{t('usersPage.authError')}</p>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div className="container mx-auto py-10">
-      <header className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+    <div className="p-3 sm:p-4 md:py-6 lg:py-8 max-w-7xl mx-auto">
+      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
+        <div className="space-y-1">
+          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-headline bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+            {t('usersPage.title')}
+          </h1>
+          <p className="text-muted-foreground text-sm sm:text-base">
+            {t('usersPage.description')}
+          </p>
+        </div>
         <Dialog open={isCreateUserDialogOpen} onOpenChange={setIsCreateUserDialogOpen}>
           <DialogTrigger asChild>
-            <Button>Create New User</Button>
+            <Button className="w-full sm:w-auto gap-2">
+              <Plus className="h-4 w-4" />
+              {t('usersPage.registerTitle')}
+            </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="sm:max-w-[500px]">
             <DialogHeader>
-              <DialogTitle>Create a New User</DialogTitle>
+              <DialogTitle>{t('usersPage.registerTitle')}</DialogTitle>
             </DialogHeader>
             <UserRegistrationForm onUserCreated={handleUserCreated} apiPath="/api/admin/users" />
           </DialogContent>
         </Dialog>
       </header>
 
-      <Tabs defaultValue="users">
-        <TabsList className="mb-4">
-          <TabsTrigger value="users">User Management</TabsTrigger>
-          <TabsTrigger value="events">Events</TabsTrigger>
-          <TabsTrigger value="announcements">Announcements</TabsTrigger>
-          <TabsTrigger value="attendance">Attendance</TabsTrigger>
-        </TabsList>
+      <Tabs defaultValue="users" className="w-full">
+        <div className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
+          <TabsList className="mb-6 min-w-max h-auto p-1 bg-muted/50">
+            <TabsTrigger 
+              value="users" 
+              className="gap-2 px-4 py-2 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <Users className="h-4 w-4" />
+              <span className="hidden sm:inline">{t('users')}</span>
+            </TabsTrigger>
+            <TabsTrigger 
+              value="events" 
+              className="gap-2 px-4 py-2 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <Calendar className="h-4 w-4" />
+              <span className="hidden sm:inline">{t('schedule')}</span>
+            </TabsTrigger>
+            <TabsTrigger 
+              value="announcements" 
+              className="gap-2 px-4 py-2 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <Megaphone className="h-4 w-4" />
+              <span className="hidden sm:inline">{t('announcements')}</span>
+            </TabsTrigger>
+            <TabsTrigger 
+              value="attendance" 
+              className="gap-2 px-4 py-2 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+            >
+              <ClipboardCheck className="h-4 w-4" />
+              <span className="hidden sm:inline">{t('attendance')}</span>
+            </TabsTrigger>
+          </TabsList>
+        </div>
 
-        <TabsContent value="users">
-          <div className="p-4 bg-card rounded-lg shadow-md">
+        <TabsContent value="users" className="mt-0">
+          <div className="p-4 md:p-6 bg-card rounded-xl shadow-sm border">
             <UserTable users={users} currentUser={user} onEdit={handleEditUser} onDelete={handleDeleteUser} />
           </div>
         </TabsContent>
-        <TabsContent value="events">
-          <EventsView />
+        <TabsContent value="events" className="mt-0">
+          <div className="p-4 md:p-6 bg-card rounded-xl shadow-sm border">
+            <EventsView />
+          </div>
         </TabsContent>
-        <TabsContent value="announcements">
-          <AnnouncementsView />
+        <TabsContent value="announcements" className="mt-0">
+          <div className="p-4 md:p-6 bg-card rounded-xl shadow-sm border">
+            <AnnouncementsView />
+          </div>
         </TabsContent>
-        <TabsContent value="attendance">
-          <AttendanceView />
+        <TabsContent value="attendance" className="mt-0">
+          <div className="p-4 md:p-6 bg-card rounded-xl shadow-sm border">
+            <AttendanceView />
+          </div>
         </TabsContent>
       </Tabs>
     </div>

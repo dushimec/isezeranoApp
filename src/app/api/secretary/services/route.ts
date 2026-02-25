@@ -28,9 +28,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     
-    const { title, date, time, churchLocation, attire, notes, serviceType, session } = await req.json();
+    const { title, date, time, serviceType, session } = await req.json();
 
-    if (!title || !date || !time || !churchLocation) {
+    if (!title || !date || !time) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -44,9 +44,6 @@ export async function POST(req: NextRequest) {
         title,
         date: new Date(date),
         time,
-        churchLocation,
-        attire,
-        notes,
         attendees: attendeeIds,
         serviceType,
         session,
@@ -58,15 +55,17 @@ export async function POST(req: NextRequest) {
     const result = await db.collection('services').insertOne(newService);
     const serviceId = result.insertedId;
 
-    // Create notifications for all singers
+    // Create notifications for ALL users (all roles)
+    const allUsers = await db.collection<UserDocument>('users').find({}).project({ _id: 1 }).toArray();
     const creator = await db.collection<UserDocument>('users').findOne({_id: new ObjectId(userId)});
     
-    if (singers.length > 0 && creator) {
-      const notifications = singers.map(singer => ({
-        userId: singer._id,
+    if (allUsers.length > 0 && creator) {
+      const notifications = allUsers.map(user => ({
+        userId: user._id,
         serviceId: serviceId,
         title: 'New Service Scheduled',
         message: `A new service has been scheduled: ${title} on ${new Date(date).toLocaleDateString()}`,
+        type: 'SCHEDULE',
         senderRole: creator.role,
         isRead: false,
         createdAt: new Date(),

@@ -147,51 +147,51 @@ export default function RegisterPage() {
 
   if (isLoading || adminExists === null) {
      return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="loader">{t("registerPage.verifying")}</div>
+      <div className="flex items-center justify-center min-h-screen p-4">
+        <div className="text-center text-muted-foreground">{t("registerPage.verifying")}</div>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center">
-      <Card className="w-full max-w-md mx-4">
-        <CardHeader className="text-center">
-          <div className="flex justify-center mb-4">
-            <IsezeranoLogo className="w-16 h-16" />
+    <div className="flex min-h-screen w-full items-center justify-center p-4">
+      <Card className="w-full max-w-md mx-auto">
+        <CardHeader className="text-center pb-4 sm:pb-6">
+          <div className="flex justify-center mb-3 sm:mb-4">
+            <IsezeranoLogo className="w-14 h-14 sm:w-16 sm:h-16" />
           </div>
-          <CardTitle className="text-3xl font-headline">
+          <CardTitle className="text-2xl sm:text-3xl font-headline">
             {t("registerPage.title")}
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-sm sm:text-base">
             {t("registerPage.description")}
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-4 sm:px-6">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-               <div className="flex items-center gap-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
+               <div className="flex items-center gap-3 sm:gap-4">
                 <Image
-                  src={imagePreview || `https://picsum.photos/seed/new-admin/100/100`}
-                  width={80}
-                  height={80}
+                  src={imagePreview || '/placeholder-avatar.svg'}
+                  width={64}
+                  height={64}
                   alt="Profile preview"
-                  className="rounded-full object-cover"
+                  className="rounded-full object-cover w-16 h-16"
                 />
                 <div className="grid w-full max-w-sm items-center gap-1.5">
-                  <Label htmlFor="picture">{t("registerPage.profilePicture")}</Label>
-                  <Input id="picture" type="file" onChange={handleImageChange} accept="image/*" />
+                  <Label htmlFor="picture" className="text-sm">{t("registerPage.profilePicture")}</Label>
+                  <Input id="picture" type="file" onChange={handleImageChange} accept="image/*" className="text-sm" />
                 </div>
               </div>
-              <div className="flex gap-4">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <FormField
                   control={form.control}
                   name="firstName"
                   render={({ field }) => (
                     <FormItem className="flex-1">
-                      <FormLabel>{t("registerPage.firstName")}</FormLabel>
+                      <FormLabel className="text-sm">{t("registerPage.firstName")}</FormLabel>
                       <FormControl>
-                        <Input placeholder={t("registerPage.placeholder.firstName")} {...field} />
+                        <Input placeholder={t("registerPage.placeholder.firstName")} className="h-10 sm:h-11" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -202,9 +202,9 @@ export default function RegisterPage() {
                   name="lastName"
                   render={({ field }) => (
                     <FormItem className="flex-1">
-                      <FormLabel>{t("registerPage.lastName")}</FormLabel>
+                      <FormLabel className="text-sm">{t("registerPage.lastName")}</FormLabel>
                       <FormControl>
-                        <Input placeholder={t("registerPage.placeholder.lastName")} {...field} />
+                        <Input placeholder={t("registerPage.placeholder.lastName")} className="h-10 sm:h-11" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -216,9 +216,9 @@ export default function RegisterPage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t("registerPage.email")}</FormLabel>
+                    <FormLabel className="text-sm">{t("registerPage.email")}</FormLabel>
                     <FormControl>
-                      <Input placeholder={t("registerPage.placeholder.email")} {...field} />
+                      <Input placeholder={t("registerPage.placeholder.email")} className="h-10 sm:h-11" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -229,11 +229,12 @@ export default function RegisterPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t("registerPage.password")}</FormLabel>
+                    <FormLabel className="text-sm">{t("registerPage.password")}</FormLabel>
                     <FormControl>
                       <Input
                         type="password"
                         placeholder={t("registerPage.placeholder.password")}
+                        className="h-10 sm:h-11"
                         {...field}
                       />
                     </FormControl>
@@ -241,12 +242,12 @@ export default function RegisterPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button type="submit" className="w-full h-10 sm:h-11 text-sm sm:text-base" disabled={isLoading}>
                 {isLoading ? t("registerPage.registering") : t("registerPage.register")}
               </Button>
             </form>
           </Form>
-           <p className="text-center text-sm text-muted-foreground mt-6">
+           <p className="text-center text-sm text-muted-foreground mt-4 sm:mt-6">
             {t("registerPage.alreadyHaveAccount")}{" "}
             <Link href="/login" className="underline underline-offset-4 hover:text-primary">
               {t("registerPage.signIn")}

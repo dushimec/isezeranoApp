@@ -44,7 +44,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       return NextResponse.json({ error: 'Invalid service ID' }, { status: 400 });
     }
 
-    const { title, date, time, churchLocation, attire, notes, serviceType } = await req.json();
+    const { title, date, time, serviceType } = await req.json();
     
     const client = await clientPromise;
     const db = client.db();
@@ -53,9 +53,6 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     if (title) updateData.title = title;
     if (date) updateData.date = new Date(date);
     if (time) updateData.time = time;
-    if (churchLocation) updateData.churchLocation = churchLocation;
-    if (attire) updateData.attire = attire;
-    if (notes) updateData.notes = notes;
     if (serviceType) updateData.serviceType = serviceType;
     updateData.updatedAt = new Date();
 

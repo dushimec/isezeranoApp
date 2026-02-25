@@ -35,7 +35,8 @@ export async function POST(req: NextRequest) {
         });
         finalProfileImage = uploadResult.secure_url;
     } else {
-        finalProfileImage = `https://picsum.photos/seed/${username}/100/100`;
+        // Use local placeholder avatar to avoid external image optimization issues
+        finalProfileImage = '/placeholder-avatar.svg';
     }
 
     const result = await db.collection('users').insertOne({

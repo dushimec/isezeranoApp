@@ -44,40 +44,42 @@ export default function EventsView() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>All Events</CardTitle>
+        <CardTitle className="text-xl md:text-2xl">All Events</CardTitle>
       </CardHeader>
       <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Title</TableHead>
-              <TableHead>Type</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead>Attendees</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {loading && <TableRow><TableCell colSpan={5} className="text-center">Loading...</TableCell></TableRow>}
-            {!loading && events.length === 0 && <TableRow><TableCell colSpan={5} className="text-center">No events found.</TableCell></TableRow>}
-            {events.map((event) => (
-              <TableRow key={event.id}>
-                <TableCell>{event.title}</TableCell>
-                 <TableCell>
-                  <Badge variant={event.type === 'REHEARSAL' ? 'secondary' : 'default'}>
-                    {event.type}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  <span className="hidden sm:inline">{format(new Date(event.date), 'PPP')}</span>
-                  <span className="sm:hidden">{format(new Date(event.date), 'P')}</span>
-                </TableCell>
-                <TableCell>
-                    <Badge>{event.attendees.length}</Badge>
-                </TableCell>
+        <div className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
+          <Table className="min-w-full">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Title</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Date</TableHead>
+                <TableHead>Attendees</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {loading && <TableRow><TableCell colSpan={5} className="text-center">Loading...</TableCell></TableRow>}
+              {!loading && events.length === 0 && <TableRow><TableCell colSpan={5} className="text-center">No events found.</TableCell></TableRow>}
+              {events.map((event) => (
+                <TableRow key={event.id}>
+                  <TableCell className="font-medium">{event.title}</TableCell>
+                  <TableCell>
+                    <Badge variant={event.type === 'REHEARSAL' ? 'secondary' : 'default'}>
+                      {event.type}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <span className="hidden sm:inline">{format(new Date(event.date), 'PPP')}</span>
+                    <span className="sm:hidden">{format(new Date(event.date), 'P')}</span>
+                  </TableCell>
+                  <TableCell>
+                      <Badge>{event.attendees.length}</Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </CardContent>
     </Card>
   );

@@ -130,10 +130,10 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-6 p-3 sm:p-4 md:p-6">
       <div>
-        <h1 className="text-3xl font-headline">{t("profilePage.title")}</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-headline">{t("profilePage.title")}</h1>
+        <p className="text-muted-foreground text-sm sm:text-base">
           {t("profilePage.description")}
         </p>
       </div>
