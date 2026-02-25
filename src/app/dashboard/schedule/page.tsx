@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, MapPin, Watch, Shirt, MoreVertical, Calendar as CalendarIcon, Trash, Edit, X } from 'lucide-react';
+import { PlusCircle, Watch, MoreVertical, Calendar as CalendarIcon, Trash, Edit, X } from 'lucide-react';
 import { format, isSameDay, isFuture } from 'date-fns';
 import { Calendar } from '@/components/ui/calendar';
 import { Separator } from '@/components/ui/separator';
@@ -74,21 +74,10 @@ const EventForm = ({ type, event, onFormSubmit, formId }: EventFormProps) => {
             title: event?.title || '',
             date: event ? new Date(event.date) : new Date(),
             time: event?.time || '',
-            churchLocation: type === 'service' ? (event as Service)?.churchLocation : '',
-            attire: (event as Service)?.attire || '',
-            notes: event?.notes || '',
             serviceType: type === 'service' ? (event as Service)?.serviceType : undefined,
         }
     });
     const [date, setDate] = useState<Date | undefined>(event ? new Date(event.date) : new Date());
-
-    useEffect(() => {
-        if (date) {
-            methods.setValue('date', date.toISOString());
-        } else {
-            methods.setValue('date', undefined);
-        }
-    }, [date, methods]);
 
     return (
         <FormProvider {...methods}>
@@ -141,12 +130,6 @@ const EventForm = ({ type, event, onFormSubmit, formId }: EventFormProps) => {
                     </div>
                 </div>
                 {type === 'service' && (
-                    <div>
-                        <Label htmlFor="churchLocation">{t("eventForm.churchLocation")}</Label>
-                        <Input id="churchLocation" {...methods.register('churchLocation')} required />
-                    </div>
-                )}
-                {type === 'service' && (
                     <>
                         <div>
                             <Label htmlFor="serviceType">{t("eventForm.serviceType")}</Label>
@@ -161,16 +144,8 @@ const EventForm = ({ type, event, onFormSubmit, formId }: EventFormProps) => {
                                 </SelectContent>
                             </Select>
                         </div>
-                        <div>
-                            <Label htmlFor="attire">{t("eventForm.attire")}</Label>
-                            <Input id="attire" {...methods.register('attire')} />
-                        </div>
                     </>
                 )}
-                <div>
-                    <Label htmlFor="notes">{t("eventForm.notes")}</Label>
-                    <Textarea id="notes" {...methods.register('notes')} />
-                </div>
             </form>
         </FormProvider>
     );
@@ -277,12 +252,12 @@ export default function SchedulePage() {
 
 
   return (
-    <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
-      <div className="lg:col-span-2 flex flex-col gap-6">
-        <div className="flex items-center">
+    <div className="grid gap-4 sm:gap-6 md:grid-cols-1 lg:grid-cols-3">
+      <div className="lg:col-span-2 flex flex-col gap-4 sm:gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
           <div className="flex-1">
-            <h1 className="text-3xl font-headline">{t("schedulePage.title")}</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-headline">{t("schedulePage.title")}</h1>
+            <p className="text-muted-foreground text-sm sm:text-base">
               {t("schedulePage.description")}
             </p>
           </div>
@@ -361,10 +336,6 @@ export default function SchedulePage() {
                     <h3 className="font-semibold">{event.title}</h3>
                     <div className="space-y-1 text-sm text-muted-foreground mt-1">
                       <p className="flex items-center gap-2"><Watch className="h-4 w-4"/> {event.time}</p>
-                      {event.type === 'service' && (event as Service).churchLocation && (
-                        <p className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {(event as Service).churchLocation}</p>
-                      )}
-                      {event.type === 'service' && (event as Service).attire && <p className="flex items-center gap-2"><Shirt className="h-4 w-4"/> {(event as Service).attire}</p>}
                       {event.type === 'service' && (event as Service).serviceType && <p>{(event as Service).serviceType}</p>}
                     </div>
                   </div>

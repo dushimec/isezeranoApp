@@ -61,7 +61,7 @@ export function UserTable({ users, currentUser, onEdit, onDelete }: UserTablePro
                 <TableCell>
                     <div className="flex items-center gap-3">
                         <Image
-                            src={user.profileImage || `https://picsum.photos/seed/${user.id}/40/40`}
+                            src={user.profileImage || '/placeholder-avatar.svg'}
                             width={40}
                             height={40}
                             alt={user.firstName || ''}

@@ -115,10 +115,10 @@ export default function ClaimsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-6">
       <div>
-        <h1 className="text-3xl font-headline">{t("claimsPage.title")}</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-headline">{t("claimsPage.title")}</h1>
+        <p className="text-muted-foreground text-sm sm:text-base">
           {t("claimsPage.description")}
         </p>
       </div>
@@ -152,7 +152,7 @@ export default function ClaimsPage() {
                     <TableCell>
                       <div className="flex items-center gap-3">
                           <Image
-                              src={claim.submittedBy?.profileImage || `https://picsum.photos/seed/${claim.submittedById}/40/40`}
+                              src={claim.submittedBy?.profileImage || '/placeholder-avatar.svg'}
                               width={40}
                               height={40}
                               alt={claim.isAnonymous ? t("claimsPage.anonymous") : `${claim.submittedBy?.firstName || ''} ${claim.submittedBy?.lastName || ''}`}

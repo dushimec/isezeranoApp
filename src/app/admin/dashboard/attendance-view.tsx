@@ -44,35 +44,40 @@ export default function AttendanceView() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Attendance Records</CardTitle>
+        <CardTitle className="text-xl md:text-2xl">Attendance Records</CardTitle>
       </CardHeader>
       <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>User</TableHead>
-              <TableHead>Event</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-             {loading && <TableRow><TableCell colSpan={4} className="text-center">Loading...</TableCell></TableRow>}
-             {!loading && attendance.length === 0 && <TableRow><TableCell colSpan={4} className="text-center">No attendance records found.</TableCell></TableRow>}
-            {attendance.map((record) => (
-              <TableRow key={record.id}>
-                <TableCell>{`${record.user?.firstName || ''} ${record.user?.lastName || ''}`}</TableCell>
-                <TableCell>{record.event?.title || ''}</TableCell>
-                <TableCell>{record.event?.date ? format(new Date(record.event.date), 'PPP') : ''}</TableCell>
-                <TableCell>
-                    <Badge variant={record.status === 'PRESENT' ? 'default' : record.status === 'LATE' ? 'secondary' : 'destructive'}>
-                        {record.status}
-                    </Badge>
-                </TableCell>
+        <div className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
+          <Table className="min-w-full">
+            <TableHeader>
+              <TableRow>
+                <TableHead>User</TableHead>
+                <TableHead>Event</TableHead>
+                <TableHead>Date</TableHead>
+                <TableHead>Status</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+               {loading && <TableRow><TableCell colSpan={4} className="text-center">Loading...</TableCell></TableRow>}
+               {!loading && attendance.length === 0 && <TableRow><TableCell colSpan={4} className="text-center">No attendance records found.</TableCell></TableRow>}
+              {attendance.map((record) => (
+                <TableRow key={record.id}>
+                  <TableCell className="font-medium">{`${record.user?.firstName || ''} ${record.user?.lastName || ''}`}</TableCell>
+                  <TableCell>{record.event?.title || ''}</TableCell>
+                  <TableCell>
+                    <span className="hidden sm:inline">{record.event?.date ? format(new Date(record.event.date), 'PPP') : ''}</span>
+                    <span className="sm:hidden">{record.event?.date ? format(new Date(record.event.date), 'P') : ''}</span>
+                  </TableCell>
+                  <TableCell>
+                      <Badge variant={record.status === 'PRESENT' ? 'default' : record.status === 'LATE' ? 'secondary' : 'destructive'}>
+                          {record.status}
+                      </Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </CardContent>
     </Card>
   );

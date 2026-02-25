@@ -110,11 +110,11 @@ export default function AnnouncementsPage() {
 
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center">
+    <div className="flex flex-col gap-4 sm:gap-6">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
         <div className="flex-1">
-          <h1 className="text-3xl font-headline">{t('announcementsPage.title')}</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-headline">{t('announcementsPage.title')}</h1>
+          <p className="text-muted-foreground text-sm sm:text-base">
             {t('announcementsPage.createDescription')}
           </p>
         </div>

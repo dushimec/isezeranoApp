@@ -55,15 +55,17 @@ export async function POST(req: NextRequest) {
     const result = await db.collection('rehearsals').insertOne(newRehearsal);
     const rehearsalId = result.insertedId;
 
-    // Create notifications for all singers
+    // Create notifications for ALL users (all roles)
+    const allUsers = await db.collection<UserDocument>('users').find({}).project({ _id: 1 }).toArray();
     const creator = await db.collection<UserDocument>('users').findOne({_id: new ObjectId(userId)});
     
-    if (attendeeIds.length > 0 && creator) {
-      const notifications = attendeeIds.map(singerId => ({
-        userId: singerId,
+    if (allUsers.length > 0 && creator) {
+      const notifications = allUsers.map(user => ({
+        userId: user._id,
         rehearsalId: rehearsalId,
         title: 'New Rehearsal Scheduled',
         message: `A new rehearsal has been scheduled: ${title} on ${new Date(date).toLocaleDateString()}`,
+        type: 'SCHEDULE',
         senderRole: creator.role,
         isRead: false,
         createdAt: new Date(),

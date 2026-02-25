@@ -44,6 +44,7 @@ export function UserTable({ users, currentUser, onEdit, onDelete }: UserTablePro
 
   return (
     <>
+        <div className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -61,21 +62,25 @@ export function UserTable({ users, currentUser, onEdit, onDelete }: UserTablePro
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <Image
-                      src={user.profileImage || `https://picsum.photos/seed/${user.id}/40/40`}
-                      width={40}
-                      height={40}
+                      src={user.profileImage || '/placeholder-avatar.svg'}
+                      width={36}
+                      height={36}
                       alt={user.firstName || ''}
-                      className="rounded-full object-cover"
+                      className="rounded-full object-cover w-9 h-9"
                     />
                     <div>
-                      <p className="font-medium">{`${user.firstName || ''} ${user.lastName || ''}`}</p>
-                      <p className="text-sm text-muted-foreground">{user.email || user.username}</p>
+                      <p className="font-medium text-sm">{`${user.firstName || ''} ${user.lastName || ''}`}</p>
+                      <p className="text-xs text-muted-foreground hidden sm:inline">{user.email || user.username}</p>
                     </div>
                   </div>
                 </TableCell>
-                <TableCell>{user.role}</TableCell>
                 <TableCell>
-                  <Badge variant={user.isActive ? 'default' : 'secondary'}>
+                  <Badge variant={user.role === 'ADMIN' ? 'default' : 'secondary'} className="text-xs">
+                    {user.role}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                  <Badge variant={user.isActive ? 'default' : 'secondary'} className="text-xs">
                     {user.isActive ? t("userTable.active") : t("userTable.inactive")}
                   </Badge>
                 </TableCell>
@@ -100,6 +105,7 @@ export function UserTable({ users, currentUser, onEdit, onDelete }: UserTablePro
             ))}
           </TableBody>
         </Table>
+        </div>
 
         <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
           <DialogContent>

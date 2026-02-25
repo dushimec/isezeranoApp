@@ -70,17 +70,18 @@ export async function POST(req: NextRequest) {
     const result = await db.collection('announcements').insertOne(newAnnouncement);
     const announcementId = result.insertedId;
     
-    // Create notifications for all singers
-    const singers = await db.collection<UserDocument>('users').find({ role: 'SINGER' }, { projection: { _id: 1 } }).toArray();
+    // Create notifications for ALL users (all roles)
+    const allUsers = await db.collection<UserDocument>('users').find({}, { projection: { _id: 1 } }).toArray();
 
-    if (singers.length > 0) {
+    if (allUsers.length > 0) {
         const creator = await db.collection<UserDocument>('users').findOne({_id: new ObjectId(userId)});
         if (creator) {
-            const notifications = singers.map(singer => ({
-                userId: singer._id,
+            const notifications = allUsers.map(user => ({
+                userId: user._id,
                 announcementId: announcementId,
                 title: 'New Announcement',
                 message: newAnnouncement.title,
+                type: 'ANNOUNCEMENT',
                 senderRole: creator.role, 
                 isRead: false,
                 createdAt: new Date(),
